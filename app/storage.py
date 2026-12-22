@@ -32,3 +32,33 @@ def load_tickets() -> list:
         raise ValueError(
             "Ticket storage contains invalid JSON."
         ) from error
+
+
+def get_ticket_by_id(ticket_id: int) -> dict | None:
+    """Retrieve a ticket using its ID."""
+
+    tickets = load_tickets()
+
+    for ticket in tickets:
+        if ticket["ticket_id"] == ticket_id:
+            return ticket
+
+    return None
+
+
+def count_tickets_by_category() -> dict:
+    """Count tickets grouped by category."""
+
+    tickets = load_tickets()
+
+    category_counts = {}
+
+    for ticket in tickets:
+        category = ticket["category"]
+
+        if category not in category_counts:
+            category_counts[category] = 0
+
+        category_counts[category] += 1
+
+    return category_counts

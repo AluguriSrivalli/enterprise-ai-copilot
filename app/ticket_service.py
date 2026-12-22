@@ -1,6 +1,6 @@
 
 from app.classifier import classify_ticket, determine_priority
-
+from datetime import datetime, timezone
 
 def create_ticket(
     ticket_id: int,
@@ -24,5 +24,6 @@ def create_ticket(
         "description": description,
         "category": classify_ticket(description),
         "priority": determine_priority(description),
-        "status": "Open"
+        "status": "Open",
+        "created_at": datetime.now(timezone.utc).isoformat()
     }
