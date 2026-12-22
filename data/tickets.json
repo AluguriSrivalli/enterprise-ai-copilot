@@ -1,0 +1,10 @@
+[
+    {
+        "ticket_id": 1001,
+        "customer_name": "Valli",
+        "description": "My payment failed",
+        "category": "Billing",
+        "priority": "Medium",
+        "status": "Open"
+    }
+]
