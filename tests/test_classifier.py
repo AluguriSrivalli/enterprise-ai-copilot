@@ -6,7 +6,40 @@ from app.classifier import (
     classify_ticket,
     determine_priority
 )
+from app.classifier import classify_ticket
 
+@pytest.mark.parametrize(
+    "description, expected",
+    [
+        ("My payment failed", "Billing"),
+        ("I forgot my password", "Account Access"),
+        ("The application crashed", "Technical Issue"),
+        ("I want product pricing", "Product Inquiry"),
+        ("What are your business hours?", "General Inquiry"),
+    ],
+)
+def test_ticket_classification(description, expected):
+    assert classify_ticket(description) == expected
+
+@pytest.fixture
+def sample_ticket():
+    return create_ticket(
+        1001,
+        "Valli",
+        "My payment failed"
+    )
+
+
+def test_ticket_has_correct_customer(sample_ticket):
+    assert sample_ticket["customer_name"] == "Valli"
+
+
+def test_ticket_has_correct_category(sample_ticket):
+    assert sample_ticket["category"] == "Billing"
+
+
+def test_ticket_has_open_status(sample_ticket):
+    assert sample_ticket["status"] == "Open"
 
 def test_billing_classification():
     assert classify_ticket("My payment failed") == "Billing"

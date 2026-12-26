@@ -4,20 +4,6 @@ from pathlib import Path
 
 DATA_FILE = Path("data/tickets.json")
 
-
-def save_ticket(ticket: dict) -> None:
-    """Save a ticket to the JSON file."""
-
-    DATA_FILE.parent.mkdir(parents=True, exist_ok=True)
-
-    tickets = load_tickets()
-
-    tickets.append(ticket)
-
-    with DATA_FILE.open("w", encoding="utf-8") as file:
-        json.dump(tickets, file, indent=4)
-
-
 def load_tickets() -> list:
     """Load all saved tickets."""
 
@@ -32,6 +18,18 @@ def load_tickets() -> list:
         raise ValueError(
             "Ticket storage contains invalid JSON."
         ) from error
+
+def save_ticket(ticket: dict) -> None:
+    """Save a ticket to the JSON file."""
+
+    DATA_FILE.parent.mkdir(parents=True, exist_ok=True)
+
+    tickets = load_tickets()
+
+    tickets.append(ticket)
+
+    with DATA_FILE.open("w", encoding="utf-8") as file:
+        json.dump(tickets, file, indent=4)
 
 
 def get_ticket_by_id(ticket_id: int) -> dict | None:
@@ -62,3 +60,23 @@ def count_tickets_by_category() -> dict:
         category_counts[category] += 1
 
     return category_counts
+
+
+
+def update_ticket_status(ticket_id: int, new_status: str) -> dict | None:
+    """Update the status of an existing ticket."""
+
+    tickets = load_tickets()
+
+    for ticket in tickets:
+        if ticket["ticket_id"] == ticket_id:
+            ticket["status"] = new_status
+
+            DATA_FILE.parent.mkdir(parents=True, exist_ok=True)
+
+            with DATA_FILE.open("w", encoding="utf-8") as file:
+                json.dump(tickets, file, indent=4)
+
+            return ticket
+
+    return None

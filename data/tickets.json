@@ -15,5 +15,14 @@
         "priority": "Medium",
         "status": "Open",
         "created_at": "2026-12-22T18:20:26.811846+00:00"
+    },
+    {
+        "ticket_id": 1003,
+        "customer_name": "Valli",
+        "description": "My payment failed and I need an urgent refund",
+        "category": "Billing",
+        "priority": "High",
+        "status": "Open",
+        "created_at": "2026-12-26T12:00:11.528860+00:00"
     }
 ]
