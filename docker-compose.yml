@@ -1,0 +1,32 @@
+
+services:
+  api:
+    build: .
+    container_name: enterprise-ai-copilot
+    ports:
+      - "8000:8000"
+    environment:
+      COPILOT_API_KEY: ${COPILOT_API_KEY}
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  db:
+    image: postgres:16
+    container_name: copilot-postgres
+    environment:
+      POSTGRES_DB: copilot_db
+      POSTGRES_USER: copilot_user
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U copilot_user -d copilot_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
