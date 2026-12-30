@@ -1,6 +1,6 @@
 ﻿# Enterprise AI Support Copilot
 
-An AI-powered enterprise customer support platform built to demonstrate backend engineering, API development, containerization, cloud deployment, and applied AI engineering skills.
+An AI-powered enterprise customer support platform built to demonstrate backend engineering, API development, containerization, cloud deployment, and applied AI engineering skills
 
 This project is being developed as a hands-on learning project while transitioning from DevOps Engineering to Forward Deployed Engineering (FDE).
 
